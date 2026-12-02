@@ -1,0 +1,260 @@
+/* =========================================
+   1. FLIPPING TEXT CARD (notebook style)
+   ========================================= */
+
+.role-line {
+    margin-top: 28px;
+}
+
+.role-label {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: #8e8ea5;
+    margin-bottom: 14px;
+}
+
+/* perspective gives the 3D depth to the flip */
+.flip-wrap {
+    position: relative;
+    display: inline-block;
+    min-width: 320px;
+    perspective: 900px;
+}
+
+/* the little spiral rings on top of the card */
+.flip-rings {
+    position: absolute;
+    top: -9px;
+    left: 18px;
+    right: 18px;
+    height: 18px;
+    z-index: 2;
+    background: repeating-linear-gradient(90deg,
+            #cfcfe0 0 6px,
+            transparent 6px 24px);
+    border-radius: 6px;
+}
+
+.flip-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 34px 26px 16px;
+    background: linear-gradient(145deg, #1b1b2e, #12121e);
+    border: 1px solid #ffffff22;
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 #7028ff55;
+    transform-origin: top center;
+}
+
+.flip-text {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #f5f5fa;
+}
+
+.flip-count {
+    font-size: 11px;
+    color: #8c69db;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* page flips up and away, then the next page falls into place */
+.flip-card.flip-out {
+    animation: flipOut 0.45s ease-in forwards;
+}
+
+.flip-card.flip-in {
+    animation: flipIn 0.45s ease-out;
+}
+
+@keyframes flipOut {
+    from {
+        transform: rotateX(0deg);
+    }
+
+    to {
+        transform: rotateX(-90deg);
+    }
+}
+
+@keyframes flipIn {
+    from {
+        transform: rotateX(90deg);
+    }
+
+    to {
+        transform: rotateX(0deg);
+    }
+}
+
+
+/* =========================================
+   2. DOORS
+   ========================================= */
+
+.doors-hint {
+    color: #9999aa;
+    font-size: 14px;
+    margin: -12px 0 50px;
+}
+
+.doors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    max-width: 1000px;
+}
+
+/* each door is a button, so keyboard users can open it too */
+.door {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.9;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    perspective: 1000px;
+}
+
+.door:focus-visible {
+    outline: 3px solid #a77aff;
+    outline-offset: 6px;
+    border-radius: 999px 999px 0 0;
+}
+
+/* what you see when the door is open */
+.door-inside {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 999px 999px 0 0;
+    background: radial-gradient(circle at 50% 35%, #f1e3c4, #c99a5b 75%);
+    color: #1b1308;
+    box-shadow: inset 0 0 40px #00000055;
+}
+
+.door-inside strong {
+    font-size: 17px;
+    line-height: 1.2;
+}
+
+.door-inside small {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #4a3820;
+}
+
+/* the door itself. It swings from the left side. */
+.door-panel {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px 999px 0 0;
+    background:
+        repeating-linear-gradient(90deg, #00000026 0 2px, transparent 2px 9px),
+        var(--door-color);
+    box-shadow: inset 0 0 0 10px #ffffff12, 0 18px 40px #00000066;
+    transform-origin: left center;
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.door.open .door-panel {
+    transform: rotateY(-105deg);
+}
+
+/* door colours */
+.door-navy {
+    --door-color: #26344f;
+}
+
+.door-plum {
+    --door-color: #4a3640;
+}
+
+.door-sage {
+    --door-color: #7c8c78;
+}
+
+.door-rust {
+    --door-color: #a05a38;
+}
+
+/* gold name plate, handle and keyhole */
+.plate {
+    position: absolute;
+    top: 36%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72%;
+    padding: 9px 4px;
+    background: linear-gradient(135deg, #e8cf8a, #b8913f);
+    color: #3a2b0c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    border-radius: 3px;
+}
+
+.handle {
+    position: absolute;
+    right: 14%;
+    top: 66%;
+    width: 36%;
+    height: 8px;
+    background: linear-gradient(180deg, #f0d98f, #a8832f);
+    border-radius: 6px;
+}
+
+.keyhole {
+    position: absolute;
+    right: 17%;
+    top: 73%;
+    width: 10px;
+    height: 18px;
+    background: #2a2008;
+    border-radius: 5px;
+}
+
+
+/* =========================================
+   3. MOBILE + REDUCED MOTION
+   ========================================= */
+
+@media (max-width: 800px) {
+    .doors {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flip-wrap {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+/* if the person turns off animations in their device, we respect it */
+@media (prefers-reduced-motion: reduce) {
+
+    .flip-card.flip-out,
+    .flip-card.flip-in {
+        animation: none;
+    }
+
+    .door-panel {
+        transition: none;
+    }
+}
