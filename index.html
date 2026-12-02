@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sagar | Developer Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <!-- NEW: effects.css holds the flip card and the doors -->
+    <link rel="stylesheet" href="effects.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
@@ -43,6 +45,19 @@
                     into <span>digital reality.</span>
                 </h1>
 
+                <!-- NEW: flipping text card -->
+                <div class="role-line">
+                    <span class="role-label">I am a</span>
+
+                    <div class="flip-wrap">
+                        <div class="flip-rings"></div>
+                        <div class="flip-card" id="flipCard">
+                            <span class="flip-text" id="flipText">Aspiring Developer</span>
+                            <span class="flip-count" id="flipCount">01 / 05</span>
+                        </div>
+                    </div>
+                </div>
+
                 <p class="hero-description">
                     BCA Student | Video Editor | Aspiring Software Developer.
                     Passionate about technology, creativity and building
@@ -72,6 +87,64 @@
                     <span>BASED IN INDIA</span>
                     <span>2026 — PRESENT</span>
                 </div>
+            </div>
+        </section>
+
+        <!-- NEW: doors section. Click a door to open it. -->
+        <section id="doors" class="section">
+            <h2 class="section-title">Magic happens behind the doors.</h2>
+            <p class="doors-hint">Click a door to open it.</p>
+
+            <div class="doors">
+
+                <button class="door door-navy" type="button" aria-expanded="false">
+                    <span class="door-inside">
+                        <strong>Web Developer</strong>
+                        <small>HTML, CSS and JavaScript. I build this portfolio myself.</small>
+                    </span>
+                    <span class="door-panel">
+                        <span class="plate">WEB<br>DEVELOPER</span>
+                        <span class="handle"></span>
+                        <span class="keyhole"></span>
+                    </span>
+                </button>
+
+                <button class="door door-plum" type="button" aria-expanded="false">
+                    <span class="door-inside">
+                        <strong>C# Learner</strong>
+                        <small>Learning C# and .NET. My first project is a calculator.</small>
+                    </span>
+                    <span class="door-panel">
+                        <span class="plate">C#<br>LEARNER</span>
+                        <span class="handle"></span>
+                        <span class="keyhole"></span>
+                    </span>
+                </button>
+
+                <button class="door door-sage" type="button" aria-expanded="false">
+                    <span class="door-inside">
+                        <strong>Video Editor</strong>
+                        <small>I cut and shape videos. Creativity comes first.</small>
+                    </span>
+                    <span class="door-panel">
+                        <span class="plate">VIDEO<br>EDITOR</span>
+                        <span class="handle"></span>
+                        <span class="keyhole"></span>
+                    </span>
+                </button>
+
+                <button class="door door-rust" type="button" aria-expanded="false">
+                    <span class="door-inside">
+                        <strong>Git &amp; GitHub</strong>
+                        <small>I save my code in repositories and share it online.</small>
+                    </span>
+                    <span class="door-panel">
+                        <span class="plate">GIT &amp;<br>GITHUB</span>
+                        <span class="handle"></span>
+                        <span class="keyhole"></span>
+                    </span>
+                </button>
+
             </div>
         </section>
 
